@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1998FF"/>
+      <stop offset="100%" stop-color="#0055FF"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#C8DAF8"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2F6FC"/>
+    </linearGradient>
+    <linearGradient id="eraser" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B9CDEE"/>
+      <stop offset="100%" stop-color="#7E9BC8"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#E28C43"/>
+      <stop offset="50%" stop-color="#B85C1C"/>
+      <stop offset="100%" stop-color="#7B350B"/>
+    </linearGradient>
+    <linearGradient id="ferrule" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#4A4A4F"/>
+      <stop offset="45%" stop-color="#1E1E22"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="bristle" x1="0.7" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="55%" stop-color="#E8E4DA"/>
+      <stop offset="82%" stop-color="#222224"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#002B8A" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- 蓝色圆角背景 -->
+  <rect width="128" height="128" rx="23" fill="url(#bg)"/>
+
+  <!-- 放大后的白板主体 -->
+  <g filter="url(#shadow)">
+    <rect x="4" y="28" width="120" height="84" rx="18" fill="url(#frame)"/>
+    <rect x="10" y="34" width="108" height="72" rx="12" fill="url(#board)"/>
+  </g>
+
+  <!-- 右下角板擦 -->
+  <path d="M70 105 V100 C70 96.5 73 94 76.5 94 H97.5 C101 94 104 96.5 104 100 V105 Z" fill="url(#eraser)"/>
+
+  <!-- 毛笔墨迹 -->
+  <path d="M16 88 C24 68 38 58 47 61 C54 63.5 47 76 47 80 C47 84 53 84 57 79 C61 74 66 72 69 76 C72 80 73 84 79 82"
+        fill="none" stroke="#151517" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.5 90.5 L22 77 M17 92.5 L24 81" stroke="#151517" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- 毛笔 -->
+  <g transform="translate(96, 48) rotate(28)">
+    <!-- 顶部挂绳 -->
+    <path d="M-2.2 -38 C-4.5 -46 4.5 -46 2.2 -38" fill="none" stroke="#3B2518" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- 顶帽 -->
+    <ellipse cx="0" cy="-34" rx="5.2" ry="4" fill="url(#ferrule)"/>
+    <!-- 木质笔杆 -->
+    <rect x="-5.4" y="-33" width="10.8" height="31" rx="2" fill="url(#wood)"/>
+    <!-- 黑色笔斗 -->
+    <path d="M-5.8 -3 H5.8 L7.4 12 C7.4 14 4 15.5 0 15.5 C-4 15.5 -7.4 14 -7.4 12 Z" fill="url(#ferrule)"/>
+    <!-- 笔毫（白转墨黑笔锋） -->
+    <path d="M-6.6 13.5 C-8.5 23 -5.5 34 -1.5 41.5 C0 43.5 1.2 43 2.2 40.5 C6 33 8.5 23 6.6 13.5 Z" fill="url(#bristle)"/>
+  </g>
+</svg>
