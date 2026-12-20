@@ -4,8 +4,6 @@
 
 A minimal full-screen web whiteboard designed for iPad classroom touch use—zero external dependencies, ready to write the moment it opens.
 
-**在线使用 / Live App:** https://whiteboard.mrwengkb.com
-
 ---
 
 ## 核心特性 / Features
@@ -38,6 +36,10 @@ A minimal full-screen web whiteboard designed for iPad classroom touch use—zer
 
 **Palm Rejection & One-Tap Clear**: Locks onto the primary `pointerId` to ignore accidental palm or multi-finger touches; clearing the board reveals a 3-second floating "Undo Clear" button.
 
+**PWA 离线可用**：支持添加到 iPad / 手机 / 桌面主屏幕以独立全屏应用运行，内置 Service Worker 缓存，无网络环境下也能照常书写。
+
+**Offline-Ready PWA**: Installable to the iPad, mobile, or desktop home screen as a standalone full-screen app, with Service Worker caching for offline classroom use.
+
 ---
 
 ## 文件结构 / File Structure
@@ -51,10 +53,13 @@ WhiteBoard/
 ├── index.html            # 页面结构、Canvas 画布与底部悬浮工具栏 / Page layout, Canvas & floating toolbar
 ├── style.css             # 全屏锁定、白板/黑板双主题、磨砂玻璃工具栏 / Full-screen lock, themes & glassmorphism UI
 ├── script.js             # Retina 适配、毛笔物理引擎、工具与状态管理 / HiDPI canvas, brush physics & state
+├── manifest.webmanifest  # PWA 应用清单 / PWA Web App Manifest
+├── sw.js                 # Service Worker 离线缓存 / Offline caching Service Worker
 ├── favicon.svg           # 矢量网页图标 / Vector favicon
 ├── favicon.png           # 192×192 圆角 PNG 图标 / 192×192 rounded PNG icon
 ├── favicon.ico           # 多尺寸 ICO 图标 / Multi-size ICO icon
-└── apple-touch-icon.png  # 180×180 iPad / iOS 主屏幕图标 / 180×180 iPad & iOS Home Screen icon
+├── apple-touch-icon.png  # 180×180 iPad / iOS 主屏幕图标 / 180×180 iPad & iOS Home Screen icon
+└── icon-512.png          # 512×512 PWA 启动与自适应图标 / 512×512 PWA & maskable icon
 ```
 
 ---
