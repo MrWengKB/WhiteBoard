@@ -26,6 +26,11 @@
     <div id="color-swatches" class="color-swatches"></div>
   </div>
 
+  <!-- 拖动粗细滑块时的实时预览 -->
+  <div id="size-preview" class="size-preview" aria-hidden="true">
+    <span id="size-preview-dot" class="size-preview-dot"></span>
+  </div>
+
   <!-- 底部悬浮工具栏 -->
   <nav id="toolbar" class="toolbar" aria-label="绘图工具栏">
     <button
@@ -86,6 +91,23 @@
     >
       <span id="current-color-dot" class="current-color-dot"></span>
     </button>
+
+    <span class="toolbar-divider" aria-hidden="true"></span>
+
+    <div class="size-control" title="笔画粗细">
+      <span class="size-dot size-dot-sm" aria-hidden="true"></span>
+      <input
+        id="size-slider"
+        class="size-slider"
+        type="range"
+        min="0.4"
+        max="2.2"
+        step="0.05"
+        value="1"
+        aria-label="笔画粗细"
+      >
+      <span class="size-dot size-dot-lg" aria-hidden="true"></span>
+    </div>
 
     <span class="toolbar-divider" aria-hidden="true"></span>
 

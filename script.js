@@ -47,6 +47,9 @@
   const colorSwatchesEl = document.getElementById('color-swatches');
   const btnTheme = document.getElementById('btn-theme');
   const btnClear = document.getElementById('btn-clear');
+  const sizeSlider = document.getElementById('size-slider');
+  const sizePreview = document.getElementById('size-preview');
+  const sizePreviewDot = document.getElementById('size-preview-dot');
   const undoClearToast = document.getElementById('undo-clear-toast');
   const btnUndoClear = document.getElementById('btn-undo-clear');
   const themeColorMeta = document.getElementById('theme-color-meta');
@@ -59,6 +62,7 @@
     tool: 'brush', // 'brush' | 'marker' | 'eraser'
     lastDrawTool: 'brush',
     colorIndex: THEMES.whiteboard.defaultColorIndex,
+    sizeScale: 1,
     colorPopoverOpen: false,
     activePointerId: null,
     dpr: 1,
@@ -66,7 +70,8 @@
     height: 0,
     boardScale: 800,
     clearSnapshot: null,
-    undoTimerId: null
+    undoTimerId: null,
+    sizePreviewTimerId: null
   };
 
   function getCurrentColor() {
@@ -74,16 +79,18 @@
   }
 
   /**
-   * 笔画粗细按屏幕短边比例计算，确保课堂 4 米外举起 iPad 也能清晰看清。
+   * 笔画粗细按屏幕短边比例 + 全局滑块倍率计算，毛笔/马克笔同步缩放。
    */
   function getStrokeMetrics() {
     const s = state.boardScale;
+    const scale = state.sizeScale;
     const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+    const eraserScale = 0.72 + (scale - 0.4) * 0.46;
     return {
-      brushMin: clamp(s * 0.0068, 3.5, 10),
-      brushMax: clamp(s * 0.04, 22, 46),
-      markerWidth: clamp(s * 0.034, 18, 40),
-      eraserWidth: clamp(s * 0.095, 52, 110)
+      brushMin: clamp(s * 0.0068, 3.5, 10) * scale,
+      brushMax: clamp(s * 0.04, 22, 46) * scale,
+      markerWidth: clamp(s * 0.034, 18, 40) * scale,
+      eraserWidth: clamp(s * 0.095, 52, 110) * eraserScale
     };
   }
 
@@ -845,6 +852,46 @@
     dismissUndoClearToast();
   }
 
+  function showSizePreview() {
+    closeColorPopover();
+    dismissUndoClearToast();
+
+    const { brushMax, markerWidth, eraserWidth } = getStrokeMetrics();
+    const isEraser = state.tool === 'eraser';
+    const rawDiameter = isEraser
+      ? eraserWidth
+      : state.tool === 'marker'
+        ? markerWidth
+        : brushMax * 0.72;
+    const displaySize = Math.max(6, Math.min(68, rawDiameter));
+
+    sizePreviewDot.style.width = `${displaySize}px`;
+    sizePreviewDot.style.height = `${displaySize}px`;
+    if (isEraser) {
+      sizePreviewDot.style.backgroundColor = 'transparent';
+      sizePreviewDot.style.border = '2px solid var(--eraser-ring)';
+    } else {
+      sizePreviewDot.style.backgroundColor = getCurrentColor();
+      sizePreviewDot.style.border = 'none';
+    }
+
+    if (state.sizePreviewTimerId !== null) {
+      clearTimeout(state.sizePreviewTimerId);
+      state.sizePreviewTimerId = null;
+    }
+    sizePreview.classList.add('is-visible');
+  }
+
+  function hideSizePreview(delay = 280) {
+    if (state.sizePreviewTimerId !== null) {
+      clearTimeout(state.sizePreviewTimerId);
+    }
+    state.sizePreviewTimerId = window.setTimeout(() => {
+      sizePreview.classList.remove('is-visible');
+      state.sizePreviewTimerId = null;
+    }, delay);
+  }
+
   // 事件绑定
   toolButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -852,6 +899,20 @@
       closeColorPopover();
     });
   });
+
+  sizeSlider.addEventListener('input', () => {
+    state.sizeScale = parseFloat(sizeSlider.value) || 1;
+    updateEraserCursorSize();
+    showSizePreview();
+  });
+
+  sizeSlider.addEventListener('pointerdown', () => {
+    showSizePreview();
+  });
+
+  sizeSlider.addEventListener('pointerup', () => hideSizePreview(260));
+  sizeSlider.addEventListener('pointercancel', () => hideSizePreview(120));
+  sizeSlider.addEventListener('change', () => hideSizePreview(260));
 
   btnColor.addEventListener('click', (e) => {
     e.stopPropagation();
