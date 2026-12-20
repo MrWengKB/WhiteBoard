@@ -1,16 +1,16 @@
 # WhiteBoard · 极简网页白板
 
-面向课堂与 iPad 全屏触控设计的极简网页白板应用，零外部依赖、打开即写。
+面向课堂与触控设备（平板、手机、电脑）设计的极简全屏网页白板应用，零外部依赖、打开即写。
 
-A minimal full-screen web whiteboard designed for iPad classroom touch use—zero external dependencies, ready to write the moment it opens.
+A minimal full-screen web whiteboard designed for classrooms across tablets, phones, and desktops—zero external dependencies, ready to write the moment it opens.
 
 ---
 
 ## 核心特性 / Features
 
-**全屏洁净画布**：专为 iPad 横/竖屏触控优化，Retina 高清渲染，禁用页面滚动、缩放与橡皮筋回弹；横竖屏旋转时自动居中保留已有笔迹。
+**全屏洁净画布**：适配平板、手机与桌面端横/竖屏触控，高分屏清晰渲染，禁用页面滚动、缩放与橡皮筋回弹；横竖屏旋转时自动居中保留已有笔迹。
 
-**Clean Full-Screen Canvas**: Built for iPad landscape and portrait touch with Retina HiDPI rendering, locked against scrolling, zooming, and rubber-band bounce; strokes stay centered and preserved on orientation changes.
+**Clean Full-Screen Canvas**: Optimized for landscape and portrait touch on tablets, phones, and desktops with HiDPI rendering, locked against scrolling, zooming, and rubber-band bounce; strokes stay centered and preserved on orientation changes.
 
 **仿真毛笔引擎**：针对无压感手指触控调校，内置速度映射粗细、弹簧阻尼滞后、起笔顿笔蓄墨、收笔惯性出锋、多笔毛动态飞白与边缘微晕；使用 Apple Pencil 时自动融合真实压感。
 
@@ -36,9 +36,9 @@ A minimal full-screen web whiteboard designed for iPad classroom touch use—zer
 
 **Palm Rejection & One-Tap Clear**: Locks onto the primary `pointerId` to ignore accidental palm or multi-finger touches; clearing the board reveals a 3-second floating "Undo Clear" button.
 
-**PWA 离线可用**：支持添加到 iPad / 手机 / 桌面主屏幕以独立全屏应用运行，内置 Service Worker 缓存，无网络环境下也能照常书写。
+**PWA 离线可用**：支持添加到平板、手机或电脑主屏幕以独立全屏应用运行，内置 Service Worker 缓存，无网络环境下也能照常书写。
 
-**Offline-Ready PWA**: Installable to the iPad, mobile, or desktop home screen as a standalone full-screen app, with Service Worker caching for offline classroom use.
+**Offline-Ready PWA**: Installable to tablets, phones, or desktops as a standalone full-screen app, with Service Worker caching for offline classroom use.
 
 ---
 
@@ -58,7 +58,7 @@ WhiteBoard/
 ├── favicon.svg           # 矢量网页图标 / Vector favicon
 ├── favicon.png           # 192×192 圆角 PNG 图标 / 192×192 rounded PNG icon
 ├── favicon.ico           # 多尺寸 ICO 图标 / Multi-size ICO icon
-├── apple-touch-icon.png  # 180×180 iPad / iOS 主屏幕图标 / 180×180 iPad & iOS Home Screen icon
+├── apple-touch-icon.png  # 180×180 主屏幕图标 / 180×180 Home Screen icon
 └── icon-512.png          # 512×512 PWA 启动与自适应图标 / 512×512 PWA & maskable icon
 ```
 
