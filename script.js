@@ -80,10 +80,10 @@
     const s = state.boardScale;
     const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
     return {
-      brushMin: clamp(s * 0.0068, 3.5, 10),
-      brushMax: clamp(s * 0.04, 22, 46),
-      markerWidth: clamp(s * 0.017, 9, 20),
-      eraserWidth: clamp(s * 0.06, 34, 72)
+      brushMin: clamp(s * 0.0136, 7, 20),
+      brushMax: clamp(s * 0.08, 44, 92),
+      markerWidth: clamp(s * 0.034, 18, 40),
+      eraserWidth: clamp(s * 0.095, 52, 110)
     };
   }
 
