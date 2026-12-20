@@ -1,9 +1,6 @@
 # WhiteBoard · 极简网页白板
 
 面向课堂与 iPad 全屏触控设计的极简网页白板应用，零外部依赖、打开即写。
-
-**在线使用：** https://whiteboard.mrwengkb.com
-
 ---
 
 ## 核心特性
